@@ -1,0 +1,158 @@
+/* ============================================================
+   Vijay Inder Singla — Landing page
+   Deep navy + tricolour accents · single landing page
+   ============================================================ */
+:root{
+  --navy:#0A2240;
+  --navy-2:#102E57;
+  --navy-deep:#071A33;
+  --saffron:#FF9933;
+  --green:#138808;
+  --gold:#E7B53C;
+  --bg:#ffffff;
+  --surface:#F4F7FB;
+  --ink:#15212F;
+  --muted:#5d6e83;
+  --line:#E3E8F0;
+  --shadow-sm:0 6px 20px rgba(8,24,48,.10);
+  --maxw:1180px;
+  --hdr-h:66px;
+  --font-head:"Poppins",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* tricolour helpers ---------------------------------------- */
+.top-strip,.tricolour-bar{height:4px;width:100%;
+  background:linear-gradient(90deg,var(--saffron) 0 33.33%,#fbfbfb 33.33% 66.66%,var(--green) 66.66% 100%);
+}
+
+/* ============== HEADER ==================================== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+  box-shadow:0 2px 14px rgba(5,18,38,.28);
+}
+.header-inner{
+  max-width:var(--maxw);margin:0 auto;height:var(--hdr-h);
+  display:flex;align-items:center;
+  padding:0 24px;
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+/* user-supplied logo image */
+.brand__logo-img{height:50px;width:auto;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.35));
+}
+/* text fallback (shown only if assets/logo.png is missing) */
+.brand__fallback{display:none;flex-direction:column;min-width:0}
+.brand__name{
+  font-family:var(--font-head);font-weight:600;color:#fff;
+  font-size:1.2rem;letter-spacing:.045em;line-height:1.1;
+  text-transform:uppercase;white-space:nowrap;
+}
+.brand__sub{
+  display:flex;align-items:center;gap:7px;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:#a9c0dd;font-weight:500;margin-top:3px;white-space:nowrap;
+}
+.brand__sub .dot{width:14px;height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--saffron) 0 33%,#fff 33% 66%,var(--green) 66% 100%);
+}
+
+/* ============== HERO FILMSTRIP (flowing) ================= */
+/* Full-bleed band of photos that flows sideways — 3-4 visible at once, fills the width. */
+.hero{position:relative;width:100%;background:var(--bg);overflow:hidden}
+/* no vertical padding → no top/bottom band; sits on the page's white, edges fade into it */
+.strip{position:relative;width:100%;overflow:hidden;padding:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+}
+.strip__track{display:flex;width:max-content;
+  animation:flow var(--dur,60s) linear infinite;
+  will-change:transform;
+}
+.strip__track.is-paused{animation-play-state:paused}
+.strip__item{flex:0 0 auto;margin-right:16px;
+  width:clamp(248px,27vw,380px);aspect-ratio:3 / 2;
+  overflow:hidden;background:transparent;
+}
+.strip__item img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .45s ease}
+.strip__item:hover img{transform:scale(1.08)}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  .strip__track{animation:none}
+  .strip{overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+
+/* ============== IDENTITY + FOLLOW ======================== */
+.intro{background:var(--bg);padding:22px 22px 24px;text-align:center}
+.intro-inner{max-width:880px;margin:0 auto}
+.intro__name{font-family:var(--font-head);font-weight:700;color:var(--navy);
+  font-size:clamp(1.65rem,4.3vw,2.5rem);line-height:1.04;letter-spacing:-.01em}
+.intro__rule{width:96px;height:5px;border-radius:4px;margin:11px auto 13px;
+  background:linear-gradient(90deg,var(--saffron) 0 50%,var(--green) 50% 100%)}
+
+/* small positions, directly under the name */
+.positions-line{display:flex;flex-wrap:wrap;justify-content:center;
+  gap:6px 0;max-width:760px;margin:0 auto}
+.positions-line span{position:relative;color:var(--navy);font-weight:600;
+  font-size:.92rem;line-height:1.4;padding:0 16px}
+.positions-line span:not(:last-child)::after{content:"";position:absolute;
+  right:-1px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;
+  background:var(--saffron)}
+
+/* follow block */
+.follow{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:11px}
+.follow__label{font-size:.98rem;color:var(--ink);font-weight:500;letter-spacing:.01em}
+.follow__socials{display:flex;gap:14px}
+.soc{
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1.6px solid rgba(10,34,64,.16);
+  color:var(--navy);background:#fff;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,color .18s ease;
+}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.soc:hover{transform:translateY(-3px);color:#fff}
+.soc--x:hover{background:#111;border-color:#111}
+.soc--fb:hover{background:#1877F2;border-color:#1877F2}
+.soc--ig:hover{border-color:transparent;
+  background:radial-gradient(circle at 30% 110%,#fdf497 0,#fd5949 45%,#d6249f 60%,#285AEB 90%);
+}
+
+/* ============== FOOTER =================================== */
+.site-footer{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 100%);
+  text-align:center;padding:13px 22px}
+.copy{font-size:.8rem;color:#9fb6d4;letter-spacing:.03em}
+
+/* ============== RESPONSIVE =============================== */
+@media (max-width:680px){
+  :root{--hdr-h:58px}
+  .brand__logo-img{height:36px}
+  .brand__name{font-size:1rem;letter-spacing:.03em}
+  .header-inner{padding:0 16px;justify-content:center}
+  .brand{justify-content:center}
+  .strip__item{width:clamp(200px,58vw,300px);margin-right:12px}
+  .intro{padding:18px 16px 22px}
+  .positions-line span{font-size:.85rem;padding:0 11px}
+  .soc{width:46px;height:46px}
+  .soc svg{width:19px;height:19px}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}

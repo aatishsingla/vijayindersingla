@@ -1,0 +1,13 @@
+{
+  "name": "Vijay Inder Singla — Indian National Congress",
+  "short_name": "VIS",
+  "description": "Vijay Inder Singla — Member CWC, Joint Treasurer AICC, In-charge Assets & Properties AICC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A2240",
+  "theme_color": "#0A2240",
+  "icons": [
+    { "src": "assets/favicon-256.png", "sizes": "256x256", "type": "image/png", "purpose": "any" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# (single static page — nothing to rewrite)
+/home    /    301
